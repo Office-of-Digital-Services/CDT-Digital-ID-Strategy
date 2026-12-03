@@ -61,8 +61,8 @@ div.template-site-footer {
     "Noto Sans",
     sans-serif
   );
-  background-color: var(--color-p3, #323a45);
-  color: var(--white, #fff);
+  background-color: var(--site-footer-bg, var(--color-p3, #323a45));
+  color: var(--site-footer-text, var(--white, #fff));
   position: relative;
   line-height: 1.5;
 
@@ -111,14 +111,14 @@ div.template-site-footer {
         margin-top: 0;
         margin-bottom: 1rem;
         border-bottom: 1px solid;
-        border-color: var(--color-p1, #fdb81e);
+        border-color: var(--site-footer-border, var(--color-p1, #fdb81e));
         padding-bottom: 1rem;
       }
 
       /* Links */
       > a {
         display: block;
-        color: var(--white, #fff);
+        color: var(--site-footer-link, var(--white, #fff));
         font-size: calc(var(--font-size-regular, 1.125rem) + var(--ratio));
         text-decoration: none;
         margin-bottom: 1rem;
@@ -127,7 +127,7 @@ div.template-site-footer {
         &:hover,
         &:focus {
           text-decoration: underline;
-          color: var(--color-p1, #fdb81e);
+          color: var(--site-footer-link-hover, var(--color-p1, #fdb81e));
         }
       }
     }
@@ -135,23 +135,13 @@ div.template-site-footer {
 
   /* --- Options --- */
 
+  /* Options only set variables so the default declarations are never overridden */
+
   &[data-site-footer-bg="gray-100"] {
-    background-color: var(--gray-100, #ededef);
-    color: var(--gray-900, #3b3a48);
-
-    > div > div {
-      > h2 {
-        border-color: var(--color-p3, #323a45);
-      }
-
-      > a {
-        color: var(--gray-900, #3b3a48);
-
-        &:hover,
-        &:focus {
-          color: var(--black, #000);
-        }
-      }
-    }
+    --site-footer-bg: var(--gray-100, #ededef);
+    --site-footer-text: var(--gray-900, #3b3a48);
+    --site-footer-border: var(--color-p3, #323a45);
+    --site-footer-link: var(--gray-900, #3b3a48);
+    --site-footer-link-hover: var(--black, #000);
   }
 }
