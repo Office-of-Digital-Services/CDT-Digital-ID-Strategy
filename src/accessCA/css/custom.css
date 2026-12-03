@@ -195,3 +195,13 @@
 .font-size-18 {
   font-size: calc(var(--font-size-regular) + var(--ratio)) !important;
 }
+
+.side-branding-svg {
+  height: 100%;
+  width: auto;
+  aspect-ratio: 255.9 / 120;
+  max-width: none;
+  position: absolute;
+  right: 0;
+  top: 0;
+}
