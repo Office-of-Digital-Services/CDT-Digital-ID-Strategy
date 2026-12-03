@@ -139,16 +139,18 @@ div.template-site-footer {
     background-color: var(--gray-100, #ededef);
     color: var(--gray-900, #3b3a48);
 
-    > div > div > h2 {
-      border-color: var(--color-p3, #323a45);
-    }
+    > div > div {
+      > h2 {
+        border-color: var(--color-p3, #323a45);
+      }
 
-    > div > div a {
-      color: var(--gray-900, #3b3a48);
+      > a {
+        color: var(--gray-900, #3b3a48);
 
-      &:hover,
-      &:focus {
-        color: var(--black, #000);
+        &:hover,
+        &:focus {
+          color: var(--black, #000);
+        }
       }
     }
   }
