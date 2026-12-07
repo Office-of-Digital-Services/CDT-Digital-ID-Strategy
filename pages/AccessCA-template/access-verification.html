@@ -460,44 +460,86 @@ lang: en
                       autocomplete="tel" />
                     <button
                       type="button"
-                      class="btn btn-primary btn-shaddow bg-primary-darker bg-primary-hover ms-0 rounded-start-0 rounded-end text-nowrap px-4">
+                      class="btn btn-primary btn-shaddow bg-primary-darker bg-primary-hover ms-0 rounded-start-0 rounded-end text-nowrap px-4"
+                      data-bs-toggle="modal"
+                      data-bs-target="#send-code-modal">
                       Send code
                     </button>
                   </div>
 
-                  <p class="mt-4 mb-4 font-size-18 font-weight-700">
-                    Enter code
-                  </p>
-                  <div class="d-flex gap-1 gap-md-2">
-                    <div
-                      class="py-2 px-3 brd-solid-1 brd-gray-200 bg-white"
-                      id="digit-1">
-                      5
-                    </div>
-                    <div
-                      class="py-2 px-3 brd-solid-1 brd-gray-200 bg-white"
-                      id="digit-2">
-                      6
-                    </div>
-                    <div
-                      class="py-2 px-3 brd-solid-1 brd-gray-200 bg-white"
-                      id="digit-3">
-                      0
-                    </div>
-                    <div
-                      class="py-2 px-3 brd-solid-1 brd-gray-200 bg-white"
-                      id="digit-4">
-                      0
-                    </div>
-                    <div
-                      class="py-2 px-3 brd-solid-1 brd-gray-200 bg-white"
-                      id="digit-5">
-                      0
-                    </div>
-                    <div
-                      class="py-2 px-3 brd-solid-1 brd-gray-200 bg-white"
-                      id="digit-6">
-                      9
+                  <div class="row d-flex gap-1 gap-md-2">
+                    <!-- Six single-digit inputs -->
+                    <fieldset
+                      id="mfaCodeGroup"
+                      aria-describedby="mfaCodeHelpText">
+                      <legend class="mt-4 mb-4 font-size-18 font-weight-700">
+                        Enter code
+                      </legend>
+                      <div class="mfa-success-overlay-container">
+                        <input
+                          name="mfaDigit1"
+                          class="py-2 px-3 brd-solid-1 brd-gray-200 bg-white mfa-digit"
+                          type="text"
+                          inputmode="numeric"
+                          pattern="[0-9]*"
+                          autocomplete="one-time-code"
+                          maxlength="1"
+                          aria-label="MFA digit 1" />
+                        <input
+                          name="mfaDigit2"
+                          class="py-2 px-3 brd-solid-1 brd-gray-200 bg-white mfa-digit"
+                          type="text"
+                          inputmode="numeric"
+                          pattern="[0-9]*"
+                          autocomplete="one-time-code"
+                          maxlength="1"
+                          aria-label="MFA digit 2" />
+                        <input
+                          name="mfaDigit3"
+                          class="py-2 px-3 brd-solid-1 brd-gray-200 bg-white mfa-digit"
+                          type="text"
+                          inputmode="numeric"
+                          pattern="[0-9]*"
+                          autocomplete="one-time-code"
+                          maxlength="1"
+                          aria-label="MFA digit 3" />
+                        <input
+                          name="mfaDigit4"
+                          class="py-2 px-3 brd-solid-1 brd-gray-200 bg-white mfa-digit"
+                          type="text"
+                          inputmode="numeric"
+                          pattern="[0-9]*"
+                          autocomplete="one-time-code"
+                          maxlength="1"
+                          aria-label="MFA digit 4" />
+                        <input
+                          name="mfaDigit5"
+                          class="py-2 px-3 brd-solid-1 brd-gray-200 bg-white mfa-digit"
+                          type="text"
+                          inputmode="numeric"
+                          pattern="[0-9]*"
+                          autocomplete="one-time-code"
+                          maxlength="1"
+                          aria-label="MFA digit 5" />
+                        <input
+                          name="mfaDigit6"
+                          class="py-2 px-3 brd-solid-1 brd-gray-200 bg-white mfa-digit"
+                          type="text"
+                          inputmode="numeric"
+                          pattern="[0-9]*"
+                          autocomplete="one-time-code"
+                          maxlength="1"
+                          aria-label="MFA digit 6" />
+
+                        <div
+                          id="mfaSuccessOverlay"
+                          class="mfa-success-overlay d-none">
+                          Validated
+                        </div>
+                      </div>
+                    </fieldset>
+                    <div class="invalid-feedback d-block">
+                      This field is required
                     </div>
                   </div>
 
@@ -647,5 +689,57 @@ lang: en
         </div>
       </div>
     </footer>
+
+    <!--Modal-->
+    <div
+      class="modal fade"
+      id="send-code-modal"
+      role="dialog"
+      aria-labelledby="send-code-modal-title"
+      tabindex="-1">
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h3 class="h4 modal-title" id="send-code-modal-title">
+              AccessCA SMS Verification
+            </h3>
+            <button
+              type="button"
+              class="close btn btn-secondary d-inline-flex align-items-center btn-shaddow justify-content-center px-2 py-2"
+              data-bs-dismiss="modal">
+              <span class="sr-only">Close modal</span>
+              <span class="icon-close-line" aria-hidden="true"></span>
+            </button>
+          </div>
+          <div class="modal-body">
+            <p>
+              By tapping <strong>"Opt-in"</strong>, you agree to receive one
+              text message from AccessCA with a 6-digit one-time verification
+              code.
+            </p>
+            <p>
+              Your mobile carrier may charge you message and/or data rates. To
+              opt-out, tap <strong>"Use email instead"</strong>.
+            </p>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-primary btn-shaddow btn-lg me-3">
+              Opt-in
+            </button>
+            <button
+              type="button"
+              class="btn btn-secondary btn-shaddow btn-lg"
+              data-bs-dismiss="modal">
+              Use email instead
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script type="module">
+      import "https://esm.sh/bootstrap@5.3.3/js/dist/modal?bundle";
+    </script>
   </body>
 </html>
