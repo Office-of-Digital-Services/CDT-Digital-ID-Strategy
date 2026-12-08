@@ -256,12 +256,16 @@ lang: en
                         >
                         <input
                           type="text"
-                          class="form-control"
+                          class="form-control is-invalid"
                           id="firstName"
                           name="firstName"
                           autocomplete="given-name"
                           placeholder="First name"
+                          aria-invalid="true"
                           required />
+                        <div class="invalid-feedback">
+                          Please enter your first name.
+                        </div>
                       </div>
                     </div>
                     <div class="col-sm-6">
