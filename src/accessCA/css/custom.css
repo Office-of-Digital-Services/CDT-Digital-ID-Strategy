@@ -133,6 +133,15 @@
   background-color: var(--color-p2-darker);
 }
 
+.btn-primary {
+  background-color: var(--color-p2-darker);
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color: var(--color-p2-darkest);
+}
+
 .bg-primary-hover:hover,
 .bg-primary-hover:focus {
   background-color: var(--color-p2) !important;
